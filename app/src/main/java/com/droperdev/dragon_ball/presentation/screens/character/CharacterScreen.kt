@@ -21,11 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.droperdev.dragon_ball.domain.model.Character
 
 @Composable
-fun CharacterScreen(viewModel: CharacterViewModel) {
+fun CharacterScreen(viewModel: CharacterViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsState()
     val gridState = rememberLazyGridState()
 

@@ -7,8 +7,9 @@ import com.droperdev.dragon_ball.domain.model.PageResult
 import com.droperdev.dragon_ball.domain.model.Result
 import com.droperdev.dragon_ball.domain.repository.CharacterRepository
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class CharacterRepositoryImpl(private val remoteDataSource: CharacterRemoteDataSource) :
+class CharacterRepositoryImpl @Inject constructor(private val remoteDataSource: CharacterRemoteDataSource) :
     CharacterRepository {
     override fun getCharacters(page: Int): Flow<Result<PageResult<Character>>> {
         return safeFlow {
